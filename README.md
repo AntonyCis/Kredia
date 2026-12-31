@@ -1,6 +1,6 @@
 # Kredia
 
-Kredia es un sistema que sirve para que las Pymes puedan administrar sus finanzas de manera organizada y autonomo sin requerir de un software extremadamente complejo.
+Kredia es un sistema que sirve para que las Pymes puedan administrar sus finanzas de manera organizada y autonoma sin requerir de un software extremadamente complejo.
 
 ## FASES
 
