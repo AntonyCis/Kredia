@@ -1,3 +1,21 @@
+from pathlib import Path
+from openpyxl import Workbook, load_workbook
+
+#Ruta de archivo y encabezado
+archivo = Path("docs/historialVentas.xlsx")
+encabezados = ["Precio"]
+
+# Inicializacion de openpyxl
+if archivo.exists():
+    wb = load_workbook(archivo)
+    ws = wb.active
+else:
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Ventas"
+    ws.append(encabezados)
+
+#Lista general
 lista_ventas = []
 
 #Funciones del sistema
@@ -19,14 +37,18 @@ def registroVentas(ventas):
         ventas.append(ingreso)
         print(ventas)
         ingreso = float(input("Ingrese el precio de la venta o ingrese 0 para salir: \n"))
+    for venta in ventas:
+        ws.append([venta])
+    #Guardar archivo
+    wb.save(archivo)
     menu()
-
     return ventas
 
 
 
-def edicionVentas():
+def edicionVentas(ventas):
     print("-- EDICION DE VENTAS -- ")
+
 
 def historial(ventas):
     print("-- HISTORIAL DE VENTAS --")
@@ -44,7 +66,7 @@ while True:
     if(seleccion == 1):
         registroVentas(lista_ventas)
     elif(seleccion == 2):
-        edicionVentas()
+        edicionVentas(lista_ventas)
     elif(seleccion == 3):
         historial(lista_ventas)
     elif(seleccion == 4):
